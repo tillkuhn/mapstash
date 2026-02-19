@@ -34,9 +34,28 @@ public class GpxController {
      * Home page - shows upload form and list of files
      */
     @GetMapping("/")
-    public String index(Model model) {
-        List<GpxFile> files = fileStorageService.listFiles();
+    public String index(@RequestParam(required = false) String name,
+                       @RequestParam(required = false) String from,
+                       @RequestParam(required = false) String to,
+                       Model model) {
+        java.time.LocalDateTime fromDate = null;
+        java.time.LocalDateTime toDate = null;
+        try {
+            if (from != null && !from.isEmpty()) {
+                // Allow plain date (yyyy-MM-dd) or full ISO (yyyy-MM-ddTHH:mm)
+                fromDate = from.length() == 10 ? java.time.LocalDate.parse(from).atStartOfDay() : java.time.LocalDateTime.parse(from);
+            }
+            if (to != null && !to.isEmpty()) {
+                toDate = to.length() == 10 ? java.time.LocalDate.parse(to).atTime(23, 59, 59) : java.time.LocalDateTime.parse(to);
+            }
+        } catch (Exception e) {
+            // Gracefully ignore parse failures, treat as no filter
+        }
+        List<GpxFile> files = fileStorageService.filterFiles(name, fromDate, toDate);
         model.addAttribute("files", files);
+        model.addAttribute("filterName", name);
+        model.addAttribute("filterFrom", from);
+        model.addAttribute("filterTo", to);
         return "index";
     }
 

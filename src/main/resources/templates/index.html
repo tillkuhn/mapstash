@@ -266,6 +266,24 @@
         </form>
     </div>
 
+    <!-- Filter/Search Section -->
+    <form method="get" action="/" style="margin-bottom: 24px; display: flex; gap: 12px; align-items: flex-end;">
+      <div>
+        <label for="name">Track name</label><br>
+        <input type="text" id="name" name="name" th:value="${filterName}" placeholder="contains..." style="width: 160px;">
+      </div>
+      <div>
+        <label for="from">From (upload date)</label><br>
+        <input type="date" id="from" name="from" th:value="${filterFrom}" style="width: 150px;" />
+      </div>
+      <div>
+        <label for="to">To (upload date)</label><br>
+        <input type="date" id="to" name="to" th:value="${filterTo}" style="width: 150px;" />
+      </div>
+      <button type="submit" class="btn btn-primary">Filter</button>
+      <a href="/" class="btn btn-secondary" th:if="${filterName or filterFrom or filterTo}">Reset</a>
+    </form>
+
     <!-- Files List Section -->
     <div class="card files-section">
         <h2>Your GPX Files</h2>

@@ -124,13 +124,27 @@ public class FileStorageService {
      */
     public List<GpxFile> listFiles() {
         List<GpxFile> files = repository.findAll(Sort.by(Sort.Direction.DESC, "uploadDate"));
-
-        // Set transient path field for each file
         files.forEach(file -> {
             Path filePath = uploadDirectory.resolve(file.getFilename());
             file.setPath(filePath.toString());
         });
+        return files;
+    }
 
+    /**
+     * Get filtered GPX files by (optional) name substring and (optional) upload date range.
+     *
+     * @param name fragment of the track name, or null
+     * @param from earliest upload date, or null
+     * @param to latest upload date, or null
+     * @return List of filtered GpxFile metadata
+     */
+    public List<GpxFile> filterFiles(String name, java.time.LocalDateTime from, java.time.LocalDateTime to) {
+        List<GpxFile> files = repository.findByNameAndUploadDateRange(name, from, to);
+        files.forEach(file -> {
+            Path filePath = uploadDirectory.resolve(file.getFilename());
+            file.setPath(filePath.toString());
+        });
         return files;
     }
 
