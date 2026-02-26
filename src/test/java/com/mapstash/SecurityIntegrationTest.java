@@ -3,21 +3,20 @@ package com.mapstash;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.core.env.Environment;
-import org.springframework.boot.test.web.server.LocalServerPort;
-
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = "mapstash.auth.enabled=false")
+@SpringBootTest(properties = "mapstash.auth.enabled=false")
+@AutoConfigureMockMvc
 public class SecurityIntegrationTest {
 
-    @LocalServerPort
-    private int port;
+    @Autowired
+    private MockMvc mockMvc;
 
     @Autowired
     private Environment env;
@@ -28,21 +27,15 @@ public class SecurityIntegrationTest {
         String enabled = env.getProperty("mapstash.auth.enabled", "false");
         assertThat(enabled).isEqualTo("false").withFailMessage("Test requires mapstash.auth.enabled=false in test env");
 
-        HttpClient client = HttpClient.newHttpClient();
+        MvcResult home = mockMvc.perform(get("/"))
+                .andReturn();
+        int homeStatus = home.getResponse().getStatus();
+        assertThat(homeStatus).isBetween(200, 299);
 
-        HttpRequest homeReq = HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:" + port + "/"))
-                .GET()
-                .build();
-        HttpResponse<String> homeResp = client.send(homeReq, HttpResponse.BodyHandlers.ofString());
-        assertThat(homeResp.statusCode()).isBetween(200, 299);
-
-        HttpRequest apiReq = HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:" + port + "/api/gpx/00000000-0000-0000-0000-000000000000"))
-                .GET()
-                .build();
-        HttpResponse<String> apiResp = client.send(apiReq, HttpResponse.BodyHandlers.ofString());
+        MvcResult api = mockMvc.perform(get("/api/gpx/00000000-0000-0000-0000-000000000000"))
+                .andReturn();
+        int apiStatus = api.getResponse().getStatus();
         // We expect either 2xx or 404 depending on DB; not 302 redirect to login
-        assertThat(apiResp.statusCode() / 100).isNotEqualTo(3);
+        assertThat(apiStatus / 100).isNotEqualTo(3);
     }
 }
