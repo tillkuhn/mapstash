@@ -1,35 +1,7 @@
 <!-- Reusable header fragment that provides styles and auth controls -->
 <div th:fragment="authControls">
-  <style>
-    /* Header control styles centralized here so templates can include the fragment */
-    .header-controls {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .header-controls .user-name {
-      margin-right: 8px;
-      color: #2d3748;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    /* Slight spacing for the buttons inside header controls */
-    .header-controls .btn {
-      padding: 8px 12px;
-      font-size: 0.9rem;
-    }
-
-    /* Ensure login/logout buttons are visually separate */
-    .header-controls .btn + .btn {
-      margin-left: 6px;
-    }
-  </style>
+  <!-- Link to external header.css with cache-busting version parameter -->
+  <link th:href="@{/css/header.css(v=${app.asset.version})}" rel="stylesheet" />
 
   <div class="header-controls">
     <div th:if="${#httpServletRequest.userPrincipal != null}">

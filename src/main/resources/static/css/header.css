@@ -1,0 +1,28 @@
+/* Header controls styles (separate file to allow cache-busting via app.asset.version) */
+.header-controls {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-controls .user-name {
+  margin-right: 8px;
+  color: #2d3748;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Slight spacing for the buttons inside header controls */
+.header-controls .btn {
+  padding: 8px 12px;
+  font-size: 0.9rem;
+}
+
+/* Ensure login/logout buttons are visually separate */
+.header-controls .btn + .btn {
+  margin-left: 6px;
+}

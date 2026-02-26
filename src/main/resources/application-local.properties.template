@@ -22,3 +22,6 @@ spring.datasource.password=your-db-password
 # SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_COGNITO_SCOPE=openid,email,profile
 # SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_COGNITO_AUTHORIZATION_GRANT_TYPE=authorization_code
 # SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_COGNITO_ISSUER_URI=https://cognito-idp.<region>.amazonaws.com/<userPoolId>
+
+# App asset version used for cache-busting static assets (set via env: APP_ASSET_VERSION)
+app.asset.version=0.1.0-SNAPSHOT
