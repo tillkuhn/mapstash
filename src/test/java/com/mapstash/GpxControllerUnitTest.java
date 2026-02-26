@@ -19,97 +19,14 @@ public class GpxControllerUnitTest {
 
     @Test
     void indexReturnsIndexViewAndFilesList() {
-        FileStorageService fileStorageService = new FileStorageService() {
-            @Override
-            public java.util.List<com.mapstash.model.GpxFile> listFiles() {
-                return List.of();
-            }
+        // Use Mockito mocks to avoid instantiating complex service constructors
+        org.mockito.Mockito.framework();
+        FileStorageService fileStorageService = org.mockito.Mockito.mock(FileStorageService.class);
+        GpxService gpxService = org.mockito.Mockito.mock(GpxService.class);
+        GpxFileRepository repo = org.mockito.Mockito.mock(GpxFileRepository.class);
 
-            @Override
-            public com.mapstash.model.GpxFile storeFile(org.springframework.web.multipart.MultipartFile file, String description) {
-                throw new UnsupportedOperationException();
-            }
-
-            @Override
-            public String getGeoJsonForFile(String fileId) throws IOException {
-                throw new UnsupportedOperationException();
-            }
-
-            @Override
-            public double[] getBoundsForFile(String fileId) {
-                throw new UnsupportedOperationException();
-            }
-
-            @Override
-            public void deleteFile(String fileId) throws IOException {
-                throw new UnsupportedOperationException();
-            }
-        };
-
-        GpxService gpxService = new GpxService() {
-            // not used in this test
-        };
-
-        GpxFileRepository repo = new GpxFileRepository() {
-            @Override
-            public <S extends GpxFile> S save(S entity) { throw new UnsupportedOperationException(); }
-            @Override
-            public <S extends GpxFile> java.util.List<S> saveAll(java.lang.Iterable<S> entities) { throw new UnsupportedOperationException(); }
-            @Override
-            public Optional<GpxFile> findById(String s) { return Optional.empty(); }
-            @Override
-            public boolean existsById(String s) { return false; }
-            @Override
-            public java.util.List<GpxFile> findAll() { return List.of(); }
-            @Override
-            public java.util.List<GpxFile> findAllById(java.lang.Iterable<String> strings) { return List.of(); }
-            @Override
-            public long count() { return 0; }
-            @Override
-            public void deleteById(String s) { }
-            @Override
-            public void delete(GpxFile entity) { }
-            @Override
-            public void deleteAllById(java.lang.Iterable<? extends String> strings) { }
-            @Override
-            public void deleteAll(java.lang.Iterable<? extends GpxFile> entities) { }
-            @Override
-            public void deleteAll() { }
-            @Override
-            public java.util.List<GpxFile> findAll(org.springframework.data.domain.Sort sort) { return List.of(); }
-            @Override
-            public Page<GpxFile> findAll(org.springframework.data.domain.Pageable pageable) { return Page.empty(); }
-            @Override
-            public void flush() { }
-            @Override
-            public <S extends GpxFile> S saveAndFlush(S entity) { throw new UnsupportedOperationException(); }
-            @Override
-            public <S extends GpxFile> java.util.List<S> saveAllAndFlush(java.lang.Iterable<S> entities) { throw new UnsupportedOperationException(); }
-            @Override
-            public void deleteAllInBatch(java.lang.Iterable<GpxFile> entities) { }
-            @Override
-            public void deleteAllByIdInBatch(java.lang.Iterable<String> strings) { }
-            @Override
-            public void deleteAllInBatch() { }
-            @Override
-            public GpxFile getOne(String s) { return null; }
-            @Override
-            public GpxFile getById(String s) { return null; }
-            @Override
-            public GpxFile getReferenceById(String s) { return null; }
-            @Override
-            public Optional<GpxFile> findOne(org.springframework.data.domain.Example<GpxFile> example) { return Optional.empty(); }
-            @Override
-            public <S extends GpxFile> java.util.List<S> findAll(org.springframework.data.domain.Example<S> example) { return List.of(); }
-            @Override
-            public <S extends GpxFile> java.util.List<S> findAll(org.springframework.data.domain.Example<S> example, org.springframework.data.domain.Sort sort) { return List.of(); }
-            @Override
-            public <S extends GpxFile> long count(org.springframework.data.domain.Example<S> example) { return 0; }
-            @Override
-            public <S extends GpxFile> boolean exists(org.springframework.data.domain.Example<S> example) { return false; }
-            @Override
-            public <S extends GpxFile, R> R findBy(org.springframework.data.domain.Example<S> example, java.util.function.Function<org.springframework.data.domain.Example<S>, R> queryFunction) { return null; }
-        };
+        // Stubbing for index
+        org.mockito.Mockito.when(fileStorageService.listFiles()).thenReturn(List.of());
 
         GpxController controller = new GpxController(fileStorageService, gpxService, repo);
         // set mapboxToken via reflection (field is private)
