@@ -9,3 +9,16 @@ mapstash.mapbox.token=pk.your-actual-token-here
 spring.datasource.url=jdbc:postgresql://localhost:5432/mapstash_db
 spring.datasource.username=your-db-username
 spring.datasource.password=your-db-password
+
+# Optional: Enable AWS Cognito / OIDC authentication
+# Set MAPSTASH_AUTH_ENABLED=true to enable authentication (default: disabled)
+# mapstash.auth.enabled=false
+# Optional: comma-separated list of URL patterns to keep public even when auth is enabled
+# mapstash.auth.permit-urls=/api/gpx/**
+
+# Spring Boot OAuth2 client properties (set via environment variables in production):
+# SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_COGNITO_CLIENT_ID=
+# SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_COGNITO_CLIENT_SECRET=
+# SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_COGNITO_SCOPE=openid,email,profile
+# SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_COGNITO_AUTHORIZATION_GRANT_TYPE=authorization_code
+# SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_COGNITO_ISSUER_URI=https://cognito-idp.<region>.amazonaws.com/<userPoolId>

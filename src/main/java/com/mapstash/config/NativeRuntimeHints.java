@@ -88,6 +88,16 @@ public class NativeRuntimeHints {
           typeHint ->
               typeHint.withConstructor(
                   List.of(TypeReference.of("org.jboss.logging.Logger")), ExecutableMode.INVOKE));
+
+      // Runtime hints for JWT/Nimbus that may be required when using spring-boot-starter-oauth2-client
+      reflection.registerType(TypeReference.of("com.nimbusds.jose.JWSObject"), CONSTRUCTORS_AND_METHODS);
+      reflection.registerType(TypeReference.of("com.nimbusds.jose.JWSHeader"), CONSTRUCTORS_AND_METHODS);
+      reflection.registerType(TypeReference.of("com.nimbusds.jwt.JWTParser"), CONSTRUCTORS_AND_METHODS);
+      reflection.registerType(TypeReference.of("com.nimbusds.jwt.SignedJWT"), CONSTRUCTORS_AND_METHODS);
+      reflection.registerType(TypeReference.of("com.nimbusds.jose.crypto.RSASSAVerifier"), CONSTRUCTORS_AND_METHODS);
+      reflection.registerType(TypeReference.of("com.nimbusds.jose.JWSAlgorithm"), METHODS_ONLY);
+      reflection.registerType(TypeReference.of("com.nimbusds.jose.util.Base64URL"), CONSTRUCTORS_AND_METHODS);
+      reflection.registerType(TypeReference.of("com.nimbusds.jose.util.JSONObjectUtils"), METHODS_ONLY);
     }
   }
 }
