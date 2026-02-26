@@ -226,6 +226,15 @@
         <h1>🗺️ TiMaFe MapStash</h1>
         <p>Store and visualize your exciting GPX tours</p>
         <a href="/overview" class="btn btn-primary" style="margin: 16px 0 0 0; font-size:1.05em;">Overview Map of All Start Points</a>
+        <div style="position:absolute; top:20px; right:20px;">
+            <div th:if="${#httpServletRequest.userPrincipal != null}">
+                <span th:text="${#httpServletRequest.userPrincipal.name}"></span>
+                <a th:href="@{/logout}" class="btn btn-secondary" style="margin-left:8px;">Logout</a>
+            </div>
+            <div th:if="${#httpServletRequest.userPrincipal == null}">
+                <a th:href="@{/oauth2/authorization/cognito}" class="btn btn-secondary">Login</a>
+            </div>
+        </div>
     </div>
 
     <!-- Upload Section -->
