@@ -149,15 +149,8 @@
 
 <a href="/" class="back-button">← Back to Files</a>
 
-<div style="position:absolute; top:20px; right:20px; z-index:2;">
-    <div th:if="${#httpServletRequest.userPrincipal != null}">
-        <span th:text="${#httpServletRequest.userPrincipal.name}" style="margin-right:8px; color:#2d3748; font-weight:600;"></span>
-        <a th:href="@{/logout}" class="btn btn-secondary">Logout</a>
-    </div>
-    <div th:if="${#httpServletRequest.userPrincipal == null}">
-        <a th:href="@{/oauth2/authorization/cognito}" class="btn btn-secondary">Login</a>
-    </div>
-</div>
+<!-- Include reusable header auth controls fragment -->
+<div th:replace="fragments/header-controls :: authControls"></div>
 
 <div class="map-overlay">
     <h3 th:text="${filename}">Track Name</h3>

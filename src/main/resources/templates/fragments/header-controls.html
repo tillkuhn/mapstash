@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <body>
+    <!-- Small reusable fragment for Login / Logout buttons shown in top-right of pages -->
+    <div th:fragment="authControls">
+      <div style="position:absolute; top:20px; right:20px; z-index:999;">
+        <div th:if="${#httpServletRequest.userPrincipal != null}">
+          <span th:text="${#httpServletRequest.userPrincipal.name}" style="margin-right:8px; color:#2d3748; font-weight:600;"></span>
+          <a th:href="@{/logout}" class="btn btn-secondary">Logout</a>
+        </div>
+        <div th:if="${#httpServletRequest.userPrincipal == null}">
+          <a th:href="@{/oauth2/authorization/cognito}" class="btn btn-secondary">Login</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
