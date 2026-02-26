@@ -1,17 +1,43 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-  <body>
-    <!-- Small reusable fragment for Login / Logout buttons shown in top-right of pages -->
-    <div th:fragment="authControls">
-      <div style="position:absolute; top:20px; right:20px; z-index:999;">
-        <div th:if="${#httpServletRequest.userPrincipal != null}">
-          <span th:text="${#httpServletRequest.userPrincipal.name}" style="margin-right:8px; color:#2d3748; font-weight:600;"></span>
-          <a th:href="@{/logout}" class="btn btn-secondary">Logout</a>
-        </div>
-        <div th:if="${#httpServletRequest.userPrincipal == null}">
-          <a th:href="@{/oauth2/authorization/cognito}" class="btn btn-secondary">Login</a>
-        </div>
-      </div>
+<!-- Reusable header fragment that provides styles and auth controls -->
+<div th:fragment="authControls">
+  <style>
+    /* Header control styles centralized here so templates can include the fragment */
+    .header-controls {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-controls .user-name {
+      margin-right: 8px;
+      color: #2d3748;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Slight spacing for the buttons inside header controls */
+    .header-controls .btn {
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+
+    /* Ensure login/logout buttons are visually separate */
+    .header-controls .btn + .btn {
+      margin-left: 6px;
+    }
+  </style>
+
+  <div class="header-controls">
+    <div th:if="${#httpServletRequest.userPrincipal != null}">
+      <span class="user-name" th:text="${#httpServletRequest.userPrincipal.name}"></span>
+      <a th:href="@{/logout}" class="btn btn-secondary">Logout</a>
     </div>
-  </body>
-</html>
+    <div th:if="${#httpServletRequest.userPrincipal == null}">
+      <a th:href="@{/oauth2/authorization/cognito}" class="btn btn-secondary">Login</a>
+    </div>
+  </div>
+</div>
